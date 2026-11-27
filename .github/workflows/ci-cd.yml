@@ -45,6 +45,9 @@ jobs:
           curl -fsSL https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz | sudo tar xz -C /usr/local
           echo "/usr/local/dart-sass" >> $GITHUB_PATH
 
+      - name: Install Node.js system libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libatomic1
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
